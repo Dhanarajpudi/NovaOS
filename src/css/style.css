@@ -1,0 +1,1161 @@
+/* =========================================================
+   NOVAOS - GLOBAL STYLES
+   Browser-Based Operating System Simulator
+========================================================= */
+
+
+/* =========================================================
+   GLOBAL RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+}
+
+body {
+    background: #020617;
+}
+
+
+/* =========================================================
+   BOOT SCREEN
+========================================================= */
+
+#boot-screen {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99999;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #172554 0%,
+            #0f172a 45%,
+            #020617 100%
+        );
+
+    color: white;
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transition:
+        opacity 0.8s ease,
+        visibility 0.8s ease;
+}
+
+#boot-screen.hidden {
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+.boot-content {
+    width: 320px;
+
+    text-align: center;
+}
+
+
+/* NovaOS Logo */
+
+.nova-logo {
+    width: 85px;
+    height: 85px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #38bdf8,
+            #6366f1
+        );
+
+    color: white;
+
+    font-size: 42px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 0 50px
+        rgba(59, 130, 246, 0.5);
+
+    animation:
+        logo-pulse 2s infinite;
+}
+
+@keyframes logo-pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+
+        box-shadow:
+            0 0 40px
+            rgba(59, 130, 246, 0.35);
+    }
+
+    50% {
+        transform: scale(1.05);
+
+        box-shadow:
+            0 0 65px
+            rgba(59, 130, 246, 0.6);
+    }
+}
+
+.boot-content h1 {
+    margin-bottom: 8px;
+
+    color: white;
+
+    font-size: 32px;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+}
+
+.boot-content p {
+    margin-bottom: 25px;
+
+    color: #94a3b8;
+
+    font-size: 14px;
+}
+
+
+/* Boot Progress */
+
+.boot-loader {
+    width: 100%;
+    height: 5px;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    background:
+        rgba(255, 255, 255, 0.12);
+}
+
+.boot-progress {
+    width: 0%;
+    height: 100%;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            #38bdf8,
+            #6366f1
+        );
+
+    transition:
+        width 0.3s ease;
+}
+
+#boot-status {
+    display: block;
+
+    margin-top: 12px;
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   LOGIN SCREEN
+========================================================= */
+
+#login-screen {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99998;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    color: white;
+}
+
+#login-screen.active {
+    display: flex;
+}
+
+
+/* Login Background */
+
+.login-background {
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            #312e81,
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            #0c4a6e,
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #020617,
+            #111827
+        );
+}
+
+.login-background::before,
+.login-background::after {
+    content: "";
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    filter: blur(80px);
+
+    opacity: 0.3;
+}
+
+.login-background::before {
+    width: 300px;
+    height: 300px;
+
+    top: 10%;
+    left: 10%;
+
+    background: #6366f1;
+}
+
+.login-background::after {
+    width: 350px;
+    height: 350px;
+
+    right: 10%;
+    bottom: 5%;
+
+    background: #0ea5e9;
+}
+
+
+/* Login Card */
+
+.login-container {
+    position: relative;
+
+    z-index: 2;
+
+    width: 360px;
+
+    padding: 40px;
+
+    text-align: center;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.12);
+
+    border-radius: 24px;
+
+    background:
+        rgba(15, 23, 42, 0.72);
+
+    backdrop-filter:
+        blur(25px);
+
+    -webkit-backdrop-filter:
+        blur(25px);
+
+    box-shadow:
+        0 30px 80px
+        rgba(0, 0, 0, 0.45);
+}
+
+
+/* User Avatar */
+
+.user-avatar {
+    width: 85px;
+    height: 85px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.12);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.2);
+
+    font-size: 38px;
+}
+
+.login-container h1 {
+    margin-bottom: 5px;
+
+    color: white;
+
+    font-size: 25px;
+}
+
+.login-user {
+    margin-bottom: 28px;
+
+    color: #94a3b8;
+
+    font-size: 14px;
+}
+
+
+/* Login Form */
+
+.login-form {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.login-form input {
+    width: 100%;
+    height: 46px;
+
+    padding:
+        0 15px;
+
+    outline: none;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.12);
+
+    border-radius: 10px;
+
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    color: white;
+
+    font-size: 14px;
+
+    transition:
+        border 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.login-form input::placeholder {
+    color: #64748b;
+}
+
+.login-form input:focus {
+    border-color: #38bdf8;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(56, 189, 248, 0.12);
+}
+
+
+/* Login Button */
+
+.login-form button {
+    width: 100%;
+    height: 46px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #38bdf8,
+            #6366f1
+        );
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.login-form button:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(59, 130, 246, 0.3);
+}
+
+.login-form button:active {
+    transform: translateY(0);
+}
+
+
+/* Login Error */
+
+.login-error {
+    min-height: 18px;
+
+    margin-top: 12px;
+
+    color: #f87171;
+
+    font-size: 12px;
+}
+
+.login-hint {
+    margin-top: 18px;
+
+    color: #64748b;
+
+    font-size: 11px;
+}
+
+.login-hint strong {
+    color: #94a3b8;
+}
+
+
+/* Login Footer */
+
+.login-footer {
+    position: absolute;
+
+    bottom: 20px;
+
+    z-index: 2;
+
+    color: #475569;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+#desktop {
+    position: relative;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            #1e3a8a,
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            #312e81,
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #020617,
+            #111827
+        );
+
+    opacity: 0;
+
+    transition:
+        opacity 0.8s ease;
+}
+
+#desktop.ready {
+    opacity: 1;
+}
+
+
+/* =========================================================
+   DESKTOP ICONS
+========================================================= */
+
+#desktop-icons {
+    position: absolute;
+
+    top: 30px;
+    left: 25px;
+
+    z-index: 5;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+.desktop-icon {
+    width: 95px;
+
+    padding: 9px 6px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 9px;
+
+    color: white;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease;
+}
+
+.desktop-icon:hover {
+    background:
+        rgba(255, 255, 255, 0.12);
+}
+
+.desktop-icon:active {
+    transform: scale(0.95);
+}
+
+.desktop-icon .icon {
+    margin-bottom: 6px;
+
+    font-size: 38px;
+
+    line-height: 1;
+}
+
+.desktop-icon span {
+    max-width: 90px;
+
+    color: white;
+
+    font-size: 12px;
+
+    line-height: 16px;
+
+    text-shadow:
+        0 1px 3px
+        rgba(0, 0, 0, 0.5);
+}
+
+
+/* =========================================================
+   WINDOW CONTAINER
+========================================================= */
+
+#window-container {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    height:
+        calc(100% - 55px);
+
+    pointer-events: none;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   NOVAOS WINDOW SYSTEM
+========================================================= */
+
+.nova-window {
+    position: absolute;
+
+    min-width: 300px;
+    min-height: 200px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    overflow: hidden;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.18);
+
+    border-radius: 12px;
+
+    background:
+        rgba(248, 250, 252, 0.96);
+
+    box-shadow:
+        0 25px 70px
+        rgba(0, 0, 0, 0.45);
+
+    opacity: 1;
+
+    transform: scale(1);
+
+    pointer-events: auto;
+
+    transition:
+        box-shadow 0.2s ease,
+        opacity 0.18s ease,
+        transform 0.18s ease;
+}
+
+
+/* Active Window */
+
+.nova-window.active-window {
+    box-shadow:
+        0 30px 80px
+        rgba(0, 0, 0, 0.55);
+}
+
+
+/* =========================================================
+   WINDOW HEADER
+========================================================= */
+
+.window-header {
+    height: 44px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding-left: 12px;
+
+    background:
+        rgba(30, 41, 59, 0.97);
+
+    color: white;
+
+    user-select: none;
+
+    cursor: grab;
+}
+
+.window-header:active {
+    cursor: grabbing;
+}
+
+
+/* Window Title Area */
+
+.window-title-area {
+    min-width: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+.window-app-icon {
+    width: 24px;
+    height: 24px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 6px;
+
+    background:
+        rgba(255, 255, 255, 0.12);
+
+    color: white;
+
+    font-size: 12px;
+}
+
+.window-title {
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    color: #f8fafc;
+
+    font-size: 13px;
+
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   WINDOW CONTROLS
+========================================================= */
+
+.window-controls {
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 2px;
+
+    padding-right: 6px;
+}
+
+.window-button {
+    width: 36px;
+    height: 32px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background:
+        transparent;
+
+    color: #cbd5e1;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        color 0.15s ease;
+}
+
+.window-button:hover {
+    background:
+        rgba(255, 255, 255, 0.12);
+
+    color: white;
+}
+
+.window-button.close:hover {
+    background: #ef4444;
+
+    color: white;
+}
+
+
+/* =========================================================
+   WINDOW CONTENT
+========================================================= */
+
+.window-content {
+    flex: 1;
+
+    min-height: 0;
+
+    padding: 20px;
+
+    overflow: auto;
+
+    background:
+        rgba(248, 250, 252, 0.98);
+
+    color: #0f172a;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+.window-content h1,
+.window-content h2,
+.window-content h3 {
+    margin-bottom: 12px;
+
+    color: #0f172a;
+}
+
+.window-content p {
+    margin-bottom: 10px;
+}
+
+
+/* Scrollbar */
+
+.window-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.window-content::-webkit-scrollbar-track {
+    background: #e2e8f0;
+}
+
+.window-content::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+
+    background: #94a3b8;
+}
+
+.window-content::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+
+/* =========================================================
+   WINDOW RESIZE HANDLE
+========================================================= */
+
+.resize-handle {
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+
+    width: 16px;
+    height: 16px;
+
+    cursor: nwse-resize;
+
+    background:
+        linear-gradient(
+            135deg,
+            transparent 50%,
+            #94a3b8 50%
+        );
+
+    opacity: 0.7;
+}
+
+.resize-handle:hover {
+    opacity: 1;
+}
+
+
+/* =========================================================
+   MAXIMIZED WINDOW
+========================================================= */
+
+.nova-window.maximized {
+    top: 0 !important;
+    left: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    border-radius: 0;
+}
+
+
+/* =========================================================
+   MINIMIZED WINDOW
+========================================================= */
+
+.nova-window.minimized {
+    opacity: 0;
+
+    transform:
+        translateY(100px)
+        scale(0.7);
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   CLOSING WINDOW
+========================================================= */
+
+.nova-window.closing {
+    opacity: 0;
+
+    transform:
+        scale(0.92);
+}
+
+
+/* =========================================================
+   TASKBAR
+========================================================= */
+
+#taskbar {
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    z-index: 10000;
+
+    width: 100%;
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    padding:
+        0 10px;
+
+    border-top:
+        1px solid
+        rgba(255, 255, 255, 0.12);
+
+    background:
+        rgba(15, 23, 42, 0.82);
+
+    backdrop-filter:
+        blur(20px);
+
+    -webkit-backdrop-filter:
+        blur(20px);
+
+    color: white;
+}
+
+
+/* Start Button */
+
+#start-button {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.08);
+
+    border-radius: 10px;
+
+    background:
+        rgba(255, 255, 255, 0.1);
+
+    color: white;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease;
+}
+
+#start-button:hover {
+    background:
+        rgba(255, 255, 255, 0.2);
+}
+
+#start-button:active {
+    transform: scale(0.94);
+}
+
+
+/* Running Apps */
+
+#running-apps {
+    flex: 1;
+
+    min-width: 0;
+
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    margin-left: 12px;
+}
+
+
+/* System Tray */
+
+#system-tray {
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding-left: 12px;
+
+    color: #e2e8f0;
+
+    font-size: 13px;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   GENERIC BUTTONS
+========================================================= */
+
+button {
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   TEXT SELECTION
+========================================================= */
+
+::selection {
+    background:
+        rgba(59, 130, 246, 0.35);
+
+    color: white;
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .desktop-icon {
+        width: 80px;
+    }
+
+    .desktop-icon .icon {
+        font-size: 32px;
+    }
+
+    .desktop-icon span {
+        font-size: 11px;
+    }
+
+    .nova-window {
+        min-width: 260px;
+    }
+
+    .window-button {
+        width: 32px;
+    }
+
+    .login-container {
+        width: calc(100% - 40px);
+
+        max-width: 360px;
+
+        padding: 30px 25px;
+    }
+
+    #system-tray span:first-child,
+    #system-tray span:nth-child(2) {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+button:focus-visible,
+input:focus-visible {
+    outline:
+        2px solid #38bdf8;
+
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   REDUCE MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+    }
+}
